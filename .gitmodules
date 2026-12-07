@@ -1,0 +1,3 @@
+[submodule "data/puzzle_bank"]
+	path = data/puzzle_bank
+	url = https://github.com/grantm/sudoku-exchange-puzzle-bank.git
