@@ -24,7 +24,7 @@ This project is being developed as part of COMP3220: Principles of Artificial In
 | Tramonique Wellington | Constraint validation, baseline backtracking, dataset integration and benchmarking framework |
 | Shaun Webb | To be updated |
 | David McLish | To be updated |
-| Nakeeba Bowes | To be updated |
+| Nakeeba Bowes | Graphical user interface and algorithm visualisation |
 
 ## Sudoku Problem Representation
 
@@ -46,6 +46,9 @@ The board is represented using a two dimensional Python list, where zero represe
 | `dataset_loader.py` | Experimental dataset loading |
 | `benchmark.py` | Algorithm performance evaluation and CSV export |
 | `test_solver.py` | Automated correctness tests |
+| `gui.py` | Graphical user interface and algorithm visualisation |
+| `visualiser.py` | Search tracing, pacing and step control for the visualisation |
+| `test_visualiser.py` | Automated visualiser tests |
 | `data/puzzle_bank/` | External Sudoku dataset managed as a Git submodule |
 | `results/` | Experimental benchmark results |
 | `.gitmodules` | Git submodule configuration |
@@ -57,6 +60,8 @@ The board is represented using a two dimensional Python list, where zero represe
 - Git
 
 The baseline implementation uses Python standard libraries and does not require additional packages.
+
+The graphical user interface uses Tkinter, which is included with the standard Python installers for Windows and macOS. On some Linux distributions it must be installed separately (for example, `sudo apt install python3-tk`).
 
 ## Installation and Setup
 
@@ -118,6 +123,44 @@ This implementation serves as the baseline against which heuristic search techni
 
 Additional heuristic search implementations are currently under development.
 
+## Graphical User Interface and Algorithm Visualisation
+
+The graphical user interface allows users to load or enter Sudoku puzzles, select a solving algorithm and observe the search process step by step.
+
+### Features
+
+- Loads the example puzzles, any of the 200 experimental puzzles or a puzzle entered by the user.
+- Allows puzzles to be edited by clicking a cell and typing 1 to 9. Pressing 0, Delete or Backspace clears a cell, and conflicting values are shown in red.
+- Highlights each assignment in green and each backtrack in red as the search runs.
+- Provides a step delay slider and Pause, Resume, Step, Skip to end, Stop, Reset and Clear controls.
+- Displays live recursive calls, assignments, backtracks, elapsed time and filled cells.
+- Provides an Instant mode that runs the solver without visualisation delays.
+- Verifies that each solution satisfies all Sudoku constraints and preserves the original puzzle values.
+
+### Visualisation Approach
+
+The visualiser observes any solver that follows the common solver interface without modifying the solver's code:
+
+1. The solver receives a traced board, in which each row reports every cell write to a search controller.
+2. Setting a cell to a value is displayed as an assignment, and resetting a cell to zero is displayed as a backtrack.
+3. The search controller applies the step delay and handles Pause, Step, Skip to end and Stop requests.
+4. The solver runs in a background thread, while the interface refreshes the board and statistics every 30 milliseconds.
+
+Each board write corresponds to one visualisation step, so the number of steps equals the total number of assignments and backtracks. The visualisation does not change a solver's performance statistics.
+
+### Adding an Algorithm to the Interface
+
+Algorithms are listed in the `SOLVERS` dictionary in `gui.py`. A new algorithm is added by importing its solver function and adding one entry:
+
+```python
+SOLVERS = {
+    "Baseline Backtracking": solve_backtracking,
+    "MRV + Forward Checking": solve_mrv_forward_checking,
+}
+```
+
+To be visualised, a solver must assign values directly to the supplied board and must not solve a copy of the board.
+
 ## Performance Metrics
 
 | Metric | Definition |
@@ -136,10 +179,16 @@ Additional heuristic search implementations are currently under development.
 python backtracking.py
 ```
 
+### Run the graphical user interface
+
+```bash
+python gui.py
+```
+
 ### Run automated tests
 
 ```bash
-python -m unittest test_solver.py
+python -m unittest test_solver.py test_visualiser.py
 ```
 
 ### Verify the experimental dataset
@@ -209,6 +258,7 @@ Comparative results will be added once the remaining algorithms have been implem
 - Human difficulty ratings do not necessarily reflect computational search complexity.
 - The experimental sample may not represent the entire dataset.
 - Execution time may vary depending on hardware and system conditions.
+- Execution times shown in the graphical user interface include visualisation and threading overhead, so reported comparisons should use `benchmark.py`.
 
 ## References
 
