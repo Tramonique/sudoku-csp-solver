@@ -5,6 +5,8 @@ from time import perf_counter
 
 from dataset_loader import load_all_puzzles
 from backtracking import solve_backtracking
+from mrv import solve_mrv
+from forward_checking import solve_forward_checking
 from sudoku import is_valid_board, find_empty_cell
 
 
@@ -107,11 +109,26 @@ def export_results(results, filename):
 if __name__ == "__main__":
     puzzles = load_all_puzzles(50)
 
+    # Benchmark traditional backtracking
     print("Baseline Backtracking Benchmark\n")
 
-    results = benchmark_solver(
-        solve_backtracking, puzzles
-    )
+    results = benchmark_solver(solve_backtracking, puzzles)
 
     print_results(results)
     export_results(results, "baseline_backtracking.csv")
+
+    # Benchmark backtracking with MRV
+    print("\nMRV Benchmark\n")
+
+    results = benchmark_solver(solve_mrv, puzzles)
+
+    print_results(results)
+    export_results(results, "mrv.csv")
+
+    # Benchmark backtracking with MRV and forward checking
+    print("\nMRV + Forward Checking Benchmark\n")
+
+    results = benchmark_solver(solve_forward_checking, puzzles)
+
+    print_results(results)
+    export_results(results, "mrv_forward_checking.csv")

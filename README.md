@@ -22,7 +22,7 @@ This project is being developed as part of COMP3220: Principles of Artificial In
 | Team Member | Responsibilities |
 |---|---|
 | Tramonique Wellington | Constraint validation, baseline backtracking, dataset integration and benchmarking framework |
-| Shaun Webb | To be updated |
+| Shaun Webb | MRV heuristic, forward checking, optimised solver implementation, automated testing and comparative benchmark integration |
 | David McLish | To be updated |
 | Nakeeba Bowes | To be updated |
 
@@ -43,6 +43,8 @@ The board is represented using a two dimensional Python list, where zero represe
 | `sudoku.py` | Board operations and constraint validation |
 | `puzzles.py` | Test puzzles and puzzle conversion |
 | `backtracking.py` | Baseline backtracking algorithm |
+| `mrv.py` | Backtracking solver using the Minimum Remaining Values heuristic |
+| `forward_checking.py` | Backtracking solver combining MRV and forward checking |
 | `dataset_loader.py` | Experimental dataset loading |
 | `benchmark.py` | Algorithm performance evaluation and CSV export |
 | `test_solver.py` | Automated correctness tests |
@@ -116,7 +118,40 @@ This implementation serves as the baseline against which heuristic search techni
 
 ### Heuristic Search Implementations
 
-Additional heuristic search implementations are currently under development.
+### Minimum Remaining Values (MRV)
+
+The MRV algorithm improves traditional backtracking by selecting
+the empty cell with the fewest remaining valid candidate values.
+
+The algorithm:
+
+1. Determines the domain of each empty cell.
+2. Selects the cell with the smallest domain.
+3. Attempts each valid candidate value.
+4. Recursively continues solving the puzzle.
+5. Reverses unsuccessful assignments through backtracking.
+
+This heuristic prioritises the most constrained variables,
+allowing unsuccessful search paths to be identified earlier.
+
+### MRV with Forward Checking
+
+This implementation combines backtracking, MRV and forward
+checking to improve search efficiency.
+
+The algorithm:
+
+1. Initialises the domains of all empty cells.
+2. Selects the cell with the smallest remaining domain.
+3. Assigns a candidate value to the selected cell.
+4. Removes the assigned value from neighbouring cell domains.
+5. Detects unsuccessful search paths when a domain becomes empty.
+6. Continues recursively if forward checking succeeds.
+7. Restores the previous search state when backtracking occurs.
+
+Maintaining domains reduces repeated constraint validation
+and allows dead ends to be detected before additional
+recursive calls are made.
 
 ## Performance Metrics
 
@@ -156,7 +191,12 @@ python benchmark.py
 
 Benchmark results are displayed in the terminal and exported to:
 
-`results/baseline_backtracking.csv`
+- `results/baseline_backtracking.csv`
+- `results/mrv.csv`
+- `results/mrv_forward_checking.csv`
+
+Each algorithm is evaluated using the same 200 experimental
+puzzles, resulting in 600 solver executions.
 
 ## Experimental Methodology
 
@@ -192,23 +232,36 @@ stats = {
 
 ## Preliminary Results
 
-The baseline backtracking algorithm successfully solved all 200 experimental puzzles.
+## Preliminary Results
 
-| Difficulty | Puzzles Solved | Success Rate |
-|---|---:|---:|
-| Easy | 50/50 | 100% |
-| Medium | 50/50 | 100% |
-| Hard | 50/50 | 100% |
-| Diabolical | 50/50 | 100% |
-| **Overall** | **200/200** | **100%** |
+All three algorithms successfully solved and validated all
+200 experimental Sudoku puzzles.
 
-Comparative results will be added once the remaining algorithms have been implemented and evaluated.
+| Difficulty | Backtracking | MRV | MRV + Forward Checking |
+|---|---:|---:|---:|
+| Easy | 50/50 | 50/50 | 50/50 |
+| Medium | 50/50 | 50/50 | 50/50 |
+| Hard | 50/50 | 50/50 | 50/50 |
+| Diabolical | 50/50 | 50/50 | 50/50 |
+| **Overall** | **200/200** | **200/200** | **200/200** |
+| **Success Rate** | **100%** | **100%** | **100%** |
+
+Preliminary benchmarking indicates that MRV reduces the
+computational effort required to solve Sudoku puzzles, while
+combining MRV with forward checking further improves overall
+execution efficiency.
+
+Detailed comparative results will be presented in the final
+experimental evaluation.
 
 ## Limitations
 
 - Human difficulty ratings do not necessarily reflect computational search complexity.
 - The experimental sample may not represent the entire dataset.
 - Execution time may vary depending on hardware and system conditions.
+
+## AI Assistance Disclosure
+Ai was used to assist in structuring, debugging and developing the documentation and code.
 
 ## References
 
