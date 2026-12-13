@@ -3,6 +3,8 @@ import unittest
 from copy import deepcopy
 
 from backtracking import solve_backtracking
+from mrv import solve_mrv
+from forward_checking import solve_forward_checking
 from puzzles import easy_board_1, solved_board, unsolvable_board
 from visualiser import (
     SearchController,
@@ -31,12 +33,32 @@ class TestVisualiser(unittest.TestCase):
 
         self.assertEqual(to_plain_board(traced), solved_board)
         self.assertEqual(traced_stats, plain_stats)
-        
+
         # counts every assignment and every backtrack as one board write
         self.assertEqual(
             controller.write_count,
             plain_stats["assignments"] + plain_stats["backtracks"],
         )
+
+    def test_all_solvers_work_when_visualised(self):
+        # checks that every GUI solver gives the same result and stats when traced
+        for solver in (solve_backtracking, solve_mrv, solve_forward_checking):
+            with self.subTest(solver=solver.__name__):
+                plain = deepcopy(easy_board_1)
+                plain_stats = new_stats()
+                solver(plain, plain_stats)
+
+                controller = SearchController()
+                traced = make_traced_board(easy_board_1, controller)
+                traced_stats = new_stats()
+                self.assertTrue(solver(traced, traced_stats))
+
+                self.assertEqual(to_plain_board(traced), solved_board)
+                self.assertEqual(traced_stats, plain_stats)
+                self.assertEqual(
+                    controller.write_count,
+                    plain_stats["assignments"] + plain_stats["backtracks"],
+                )
 
     def test_original_puzzle_is_not_modified(self):
         original = deepcopy(easy_board_1)
@@ -118,6 +140,33 @@ class TestVisualiser(unittest.TestCase):
         run.controller.skip_to_end()
         run.join(5)
         self.assertEqual(run.result["status"], "solved")
+
+    def test_paused_time_is_tracked(self):
+        run = SolverRun(solve_backtracking, easy_board_1, visualise=True)
+        run.controller.pause()
+        run.start()
+        time.sleep(0.3)
+        self.assertGreaterEqual(run.paused_time(), 0.29)  # counts a pause in progress
+        run.controller.resume()
+        run.join(10)
+
+        paused = run.paused_time()
+        self.assertGreaterEqual(paused, 0.29)
+        # the solving time without the pause is far below the 0.3 s paused
+        self.assertLess(run.result["time"] - paused, 0.25)
+
+    def test_paused_time_stops_growing_after_resume(self):
+        ctrl = SearchController()
+        ctrl.pause()
+        time.sleep(0.1)
+        ctrl.resume()
+        first = ctrl.paused_time()
+        time.sleep(0.1)
+        self.assertEqual(ctrl.paused_time(), first)
+
+    def test_instant_mode_has_no_paused_time(self):
+        run = SolverRun(solve_backtracking, easy_board_1, visualise=False)
+        self.assertEqual(run.paused_time(), 0.0)
 
     def test_stop_while_paused(self):
         ctrl = SearchController()

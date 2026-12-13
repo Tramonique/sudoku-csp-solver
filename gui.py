@@ -25,20 +25,17 @@ from time import perf_counter
 from sudoku import is_valid_board, is_valid_move, find_empty_cell
 from puzzles import easy_board_1, unsolvable_board
 from backtracking import solve_backtracking
+from mrv import solve_mrv
+from forward_checking import solve_forward_checking
 from visualiser import SolverRun, to_plain_board
 
 # ---------------------------------------------------------------------------
 # SOLVER REGISTRY
 # ---------------------------------------------------------------------------
-# every solver follows the common interface:
-#     def solve_algorithm(board, stats=None) -> bool
-#
-# adding a new algorithm to the GUI takes an import and one line here, e.g.
-#     from mrv_forward_checking import solve_mrv_forward_checking
-#
-#     SOLVERS["MRV + Forward Checking"] = solve_mrv_forward_checking
 SOLVERS = {
     "Baseline Backtracking": solve_backtracking,
+    "Backtracking + MRV": solve_mrv,
+    "MRV + Forward Checking": solve_forward_checking,
 }
 
 # ---------------------------------------------------------------------------
@@ -493,7 +490,8 @@ class SudokuApp:
             r, c, _old, new = run.controller.last_write
             self.highlight = (r, c, "assign" if new else "backtrack")
 
-        self._show_stats(run, perf_counter() - run.start_time)
+        # leaves out time spent paused
+        self._show_stats(run, perf_counter() - run.start_time - run.paused_time())
         self.refresh_board()
 
         if run.is_running():
@@ -506,7 +504,7 @@ class SudokuApp:
         result = run.result
         self.display = to_plain_board(run.board)
         self.highlight = None
-        self._show_stats(run, result["time"])
+        self._show_stats(run, result["time"] - run.paused_time())
 
         name = self.algo_var.get()
         status = result["status"]

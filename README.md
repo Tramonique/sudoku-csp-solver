@@ -150,12 +150,13 @@ Each board write corresponds to one visualisation step, so the number of steps e
 
 ### Adding an Algorithm to the Interface
 
-Algorithms are listed in the `SOLVERS` dictionary in `gui.py`. A new algorithm is added by importing its solver function and adding one entry:
+Algorithms are listed in the `SOLVERS` dictionary in `gui.py`. The interface currently provides baseline backtracking, backtracking with MRV, and MRV with forward checking. A new algorithm is added by importing its solver function and adding one entry:
 
 ```python
 SOLVERS = {
     "Baseline Backtracking": solve_backtracking,
-    "MRV + Forward Checking": solve_mrv_forward_checking,
+    "Backtracking + MRV": solve_mrv,
+    "MRV + Forward Checking": solve_forward_checking,
 }
 ```
 

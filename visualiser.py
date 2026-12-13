@@ -38,6 +38,10 @@ class SearchController:
         self.skipping = False  # set by skip_to_end(); bypasses all pacing
         self._pending_steps = 0
 
+        # tracks time spent paused so the GUI timer can leave it out
+        self._paused_since = None
+        self._paused_total = 0.0
+
         # stores the information the GUI reads to draw highlights
         self.last_write = None  # holds (row, col, old_value, new_value)
         self.write_count = 0
@@ -46,10 +50,13 @@ class SearchController:
 
     def pause(self):
         with self._cond:
-            self.paused = True
+            if not self.paused:
+                self.paused = True
+                self._paused_since = perf_counter()
 
     def resume(self):
         with self._cond:
+            self._end_pause()
             self.paused = False
             self._cond.notify_all()
 
@@ -61,6 +68,7 @@ class SearchController:
 
     def stop(self):
         with self._cond:
+            self._end_pause()
             self.stopped = True
             self._cond.notify_all()
 
@@ -70,9 +78,24 @@ class SearchController:
     # lets the solver run at full speed until it finishes
     def skip_to_end(self):
         with self._cond:
+            self._end_pause()
             self.skipping = True
             self.paused = False
             self._cond.notify_all()
+
+    # returns the total seconds spent paused, including a pause still in progress
+    def paused_time(self):
+        with self._cond:
+            total = self._paused_total
+            if self._paused_since is not None:
+                total += perf_counter() - self._paused_since
+            return total
+
+    # adds the current pause to the total; callers hold the lock
+    def _end_pause(self):
+        if self._paused_since is not None:
+            self._paused_total += perf_counter() - self._paused_since
+            self._paused_since = None
 
     # ----- called from the solver thread -----
 
@@ -80,9 +103,10 @@ class SearchController:
         self.last_write = (row, col, old, new)
         self.write_count += 1
 
-        
         if self.skipping:
-            if self.stopped:    # skips the lock and the delay so the search runs at full speed
+            if (
+                self.stopped
+            ):  # skips the lock and the delay so the search runs at full speed
                 raise SolverStopped()
             return
 
@@ -100,8 +124,10 @@ class SearchController:
                 return
 
             if self.delay > 0:
-                self._cond.wait(timeout=self.delay) # sleeps interruptibly and wakes early on stop, pause or resume
-                
+                self._cond.wait(
+                    timeout=self.delay
+                )  # sleeps interruptibly and wakes early on stop, pause or resume
+
                 if self.stopped:
                     raise SolverStopped()
 
@@ -179,6 +205,10 @@ class SolverRun:
     def start(self):
         self.start_time = perf_counter()
         self._thread.start()
+
+    # returns the seconds spent paused (always 0 in instant mode)
+    def paused_time(self):
+        return self.controller.paused_time() if self.controller else 0.0
 
     def is_running(self):
         return self._thread.is_alive()
