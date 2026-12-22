@@ -1,0 +1,675 @@
+
+INTERESTING EXPERIMENTAL CASES
+========================================================================================================================
+
+CASE SUMMARY
+----------------------------------------------------------------------------------------------------
+FC faster despite identical calls                                   43 puzzles
+MRV fewer calls but slower than baseline                           101 puzzles
+Baseline faster than FC                                              7 puzzles
+Baseline uses fewer calls than MRV                                   1 puzzles
+Baseline uses fewer calls than FC                                    1 puzzles
+Largest FC recursive call reduction                                  1 puzzles
+Highest baseline recursive call count                                1 puzzles
+
+DETAILED RESULTS
+
+FC FASTER DESPITE IDENTICAL CALLS
+------------------------------------------------------------------------------------------------------------------------
+Puzzle  Difficulty    Algorithm                        Time (ms)           Calls     Assignments      Backtracks
+------------------------------------------------------------------------------------------------------------------------
+1       easy          Backtracking                        32.086           5,574           5,573           5,522
+1       easy          MRV                                 10.274              52              51               0
+1       easy          MRV + Forward Checking               0.957              52              51               0
+
+2       easy          Backtracking                        17.981           3,443           3,442           3,389
+2       easy          MRV                                  8.640              54              53               0
+2       easy          MRV + Forward Checking               0.745              54              53               0
+
+4       easy          Backtracking                        12.096           2,501           2,500           2,447
+4       easy          MRV                                  9.119              54              53               0
+4       easy          MRV + Forward Checking               0.733              54              53               0
+
+9       easy          Backtracking                        29.398           5,554           5,553           5,502
+9       easy          MRV                                  7.790              52              51               0
+9       easy          MRV + Forward Checking               1.318              52              51               0
+
+12      easy          Backtracking                         0.327              79              78              34
+12      easy          MRV                                  5.765              45              44               0
+12      easy          MRV + Forward Checking               0.645              45              44               0
+
+14      easy          Backtracking                        16.174           3,357           3,356           3,303
+14      easy          MRV                                  9.430              54              53               0
+14      easy          MRV + Forward Checking               0.826              54              53               0
+
+15      easy          Backtracking                       105.431          22,345          22,344          22,292
+15      easy          MRV                                  8.896              53              52               0
+15      easy          MRV + Forward Checking               0.783              53              52               0
+
+16      easy          Backtracking                       116.959          24,249          24,248          24,192
+16      easy          MRV                                 10.896              57              56               0
+16      easy          MRV + Forward Checking               0.954              57              56               0
+
+18      easy          Backtracking                         9.432           1,703           1,702           1,652
+18      easy          MRV                                  8.814              51              50               0
+18      easy          MRV + Forward Checking               0.773              51              50               0
+
+19      easy          Backtracking                         0.323              77              76              32
+19      easy          MRV                                  6.692              45              44               0
+19      easy          MRV + Forward Checking               0.620              45              44               0
+
+25      easy          Backtracking                         0.734             170             169             125
+25      easy          MRV                                  6.429              45              44               0
+25      easy          MRV + Forward Checking               0.623              45              44               0
+
+27      easy          Backtracking                         0.760             184             183             135
+27      easy          MRV                                  6.472              49              48               0
+27      easy          MRV + Forward Checking               0.670              49              48               0
+
+30      easy          Backtracking                        23.488           5,028           5,027           4,972
+30      easy          MRV                                 10.892              56              55               0
+30      easy          MRV + Forward Checking               0.860              56              55               0
+
+33      easy          Backtracking                         7.091           1,602           1,601           1,545
+33      easy          MRV                                 11.721              57              56               0
+33      easy          MRV + Forward Checking               0.971              57              56               0
+
+34      easy          Backtracking                         8.369           1,686           1,685           1,632
+34      easy          MRV                                  9.373              54              53               0
+34      easy          MRV + Forward Checking               0.887              54              53               0
+
+38      easy          Backtracking                         2.152             466             465             416
+38      easy          MRV                                  8.212              50              49               0
+38      easy          MRV + Forward Checking               0.707              50              49               0
+
+39      easy          Backtracking                         0.265              69              68              23
+39      easy          MRV                                  6.890              46              45               0
+39      easy          MRV + Forward Checking               0.599              46              45               0
+
+41      easy          Backtracking                         2.428             522             521             468
+41      easy          MRV                                 11.038              54              53               0
+41      easy          MRV + Forward Checking               0.730              54              53               0
+
+43      easy          Backtracking                         1.765             374             373             329
+43      easy          MRV                                  6.383              45              44               0
+43      easy          MRV + Forward Checking               0.640              45              44               0
+
+44      easy          Backtracking                         0.941             205             204             151
+44      easy          MRV                                  9.737              54              53               0
+44      easy          MRV + Forward Checking               0.755              54              53               0
+
+46      easy          Backtracking                        18.336           3,907           3,906           3,854
+46      easy          MRV                                  8.885              53              52               0
+46      easy          MRV + Forward Checking               0.813              53              52               0
+
+47      easy          Backtracking                         4.776             999             998             949
+47      easy          MRV                                  7.950              50              49               0
+47      easy          MRV + Forward Checking               0.728              50              49               0
+
+49      easy          Backtracking                        13.761           2,996           2,995           2,942
+49      easy          MRV                                 10.515              54              53               0
+49      easy          MRV + Forward Checking               1.175              54              53               0
+
+50      easy          Backtracking                         1.766             368             367             314
+50      easy          MRV                                  9.367              54              53               0
+50      easy          MRV + Forward Checking               0.961              54              53               0
+
+51      medium        Backtracking                         9.078           1,902           1,901           1,849
+51      medium        MRV                                  9.773              53              52               0
+51      medium        MRV + Forward Checking               0.774              53              52               0
+
+68      medium        Backtracking                         0.991             204             203             150
+68      medium        MRV                                  9.871              54              53               0
+68      medium        MRV + Forward Checking               1.012              54              53               0
+
+70      medium        Backtracking                         1.915             449             448             399
+70      medium        MRV                                  8.200              50              49               0
+70      medium        MRV + Forward Checking               0.677              50              49               0
+
+73      medium        Backtracking                        31.900           6,693           6,692           6,637
+73      medium        MRV                                 10.240              56              55               0
+73      medium        MRV + Forward Checking               0.835              56              55               0
+
+76      medium        Backtracking                        90.590          17,678          17,677          17,621
+76      medium        MRV                                 11.319              57              56               0
+76      medium        MRV + Forward Checking               0.910              57              56               0
+
+82      medium        Backtracking                        12.987           1,800           1,799           1,747
+82      medium        MRV                                 13.301              53              52               0
+82      medium        MRV + Forward Checking               0.785              53              52               0
+
+88      medium        Backtracking                         6.307           1,366           1,365           1,313
+88      medium        MRV                                  9.197              53              52               0
+88      medium        MRV + Forward Checking               0.813              53              52               0
+
+89      medium        Backtracking                         5.485           1,284           1,283           1,231
+89      medium        MRV                                 10.867              53              52               0
+89      medium        MRV + Forward Checking               0.863              53              52               0
+
+91      medium        Backtracking                        11.487           1,345           1,344           1,293
+91      medium        MRV                                  8.885              52              51               0
+91      medium        MRV + Forward Checking               0.979              52              51               0
+
+93      medium        Backtracking                        50.392          10,850          10,849          10,795
+93      medium        MRV                                 10.294              55              54               0
+93      medium        MRV + Forward Checking               0.843              55              54               0
+
+100     medium        Backtracking                         1.329             221             220             167
+100     medium        MRV                                  9.456              54              53               0
+100     medium        MRV + Forward Checking               1.058              54              53               0
+
+108     hard          Backtracking                        41.615           8,024           8,023           7,971
+108     hard          MRV                                  9.612              53              52               0
+108     hard          MRV + Forward Checking               0.775              53              52               0
+
+119     hard          Backtracking                        11.339           2,278           2,277           2,225
+119     hard          MRV                                 10.002              53              52               0
+119     hard          MRV + Forward Checking               0.768              53              52               0
+
+127     hard          Backtracking                         3.547             737             736             683
+127     hard          MRV                                 10.384              54              53               0
+127     hard          MRV + Forward Checking               1.252              54              53               0
+
+139     hard          Backtracking                         4.857             918             917             866
+139     hard          MRV                                 10.585              52              51               0
+139     hard          MRV + Forward Checking               0.803              52              51               0
+
+145     hard          Backtracking                        28.902           5,467           5,466           5,415
+145     hard          MRV                                  8.057              52              51               0
+145     hard          MRV + Forward Checking               0.850              52              51               0
+
+153     diabolical    Backtracking                         2.622             522             521             472
+153     diabolical    MRV                                  7.326              50              49               0
+153     diabolical    MRV + Forward Checking               1.219              50              49               0
+
+157     diabolical    Backtracking                         9.921           1,617           1,616           1,564
+157     diabolical    MRV                                  8.884              53              52               0
+157     diabolical    MRV + Forward Checking               0.770              53              52               0
+
+162     diabolical    Backtracking                     1,084.801         197,542         197,541         197,487
+162     diabolical    MRV                                 11.411              55              54               0
+162     diabolical    MRV + Forward Checking               0.853              55              54               0
+------------------------------------------------------------------------------------------------------------------------
+
+MRV FEWER CALLS BUT SLOWER THAN BASELINE
+------------------------------------------------------------------------------------------------------------------------
+Puzzle  Difficulty    Algorithm                        Time (ms)           Calls     Assignments      Backtracks
+------------------------------------------------------------------------------------------------------------------------
+6       easy          Backtracking                         6.641           1,300           1,299           1,243
+6       easy          MRV                                 49.683             221             220             164
+6       easy          MRV + Forward Checking               3.485             202             220             164
+
+7       easy          Backtracking                         2.806             555             554             502
+7       easy          MRV                                 11.015              72              71              19
+7       easy          MRV + Forward Checking               1.302              70              71              19
+
+8       easy          Backtracking                         8.758           1,807           1,806           1,753
+8       easy          MRV                                 13.111              78              77              24
+8       easy          MRV + Forward Checking               1.282              77              77              24
+
+10      easy          Backtracking                         0.289              71              70              25
+10      easy          MRV                                  5.616              48              47               2
+10      easy          MRV + Forward Checking               1.320              47              47               2
+
+11      easy          Backtracking                         0.973             222             221             180
+11      easy          MRV                                  7.155              51              50               9
+11      easy          MRV + Forward Checking               0.646              50              50               9
+
+12      easy          Backtracking                         0.327              79              78              34
+12      easy          MRV                                  5.765              45              44               0
+12      easy          MRV + Forward Checking               0.645              45              44               0
+
+13      easy          Backtracking                         2.622             596             595             547
+13      easy          MRV                                  9.524              65              64              16
+13      easy          MRV + Forward Checking               0.877              64              64              16
+
+19      easy          Backtracking                         0.323              77              76              32
+19      easy          MRV                                  6.692              45              44               0
+19      easy          MRV + Forward Checking               0.620              45              44               0
+
+21      easy          Backtracking                         2.745             581             580             531
+21      easy          MRV                                 14.944              91              90              41
+21      easy          MRV + Forward Checking               1.170              89              90              41
+
+22      easy          Backtracking                         5.049           1,113           1,112           1,063
+22      easy          MRV                                 12.796              80              79              30
+22      easy          MRV + Forward Checking               1.123              77              79              30
+
+23      easy          Backtracking                        33.558           6,500           6,499           6,444
+23      easy          MRV                                171.401             862             861             806
+23      easy          MRV + Forward Checking               8.877             782             861             806
+
+25      easy          Backtracking                         0.734             170             169             125
+25      easy          MRV                                  6.429              45              44               0
+25      easy          MRV + Forward Checking               0.623              45              44               0
+
+26      easy          Backtracking                        14.556           2,785           2,784           2,727
+26      easy          MRV                                 25.543             113             112              55
+26      easy          MRV + Forward Checking               1.412             107             112              55
+
+27      easy          Backtracking                         0.760             184             183             135
+27      easy          MRV                                  6.472              49              48               0
+27      easy          MRV + Forward Checking               0.670              49              48               0
+
+28      easy          Backtracking                         7.745           1,576           1,575           1,526
+28      easy          MRV                                 11.578              80              79              30
+28      easy          MRV + Forward Checking               1.234              78              79              30
+
+29      easy          Backtracking                        18.678           4,045           4,044           3,988
+29      easy          MRV                                 23.636             120             119              63
+29      easy          MRV + Forward Checking               1.403             116             119              63
+
+33      easy          Backtracking                         7.091           1,602           1,601           1,545
+33      easy          MRV                                 11.721              57              56               0
+33      easy          MRV + Forward Checking               0.971              57              56               0
+
+34      easy          Backtracking                         8.369           1,686           1,685           1,632
+34      easy          MRV                                  9.373              54              53               0
+34      easy          MRV + Forward Checking               0.887              54              53               0
+
+36      easy          Backtracking                         1.568             372             371             318
+36      easy          MRV                                 14.736              70              69              16
+36      easy          MRV + Forward Checking               0.896              67              69              16
+
+37      easy          Backtracking                         4.915             947             946             898
+37      easy          MRV                                 10.757              62              61              13
+37      easy          MRV + Forward Checking               0.716              61              61              13
+
+38      easy          Backtracking                         2.152             466             465             416
+38      easy          MRV                                  8.212              50              49               0
+38      easy          MRV + Forward Checking               0.707              50              49               0
+
+39      easy          Backtracking                         0.265              69              68              23
+39      easy          MRV                                  6.890              46              45               0
+39      easy          MRV + Forward Checking               0.599              46              45               0
+
+40      easy          Backtracking                         9.597           1,953           1,952           1,900
+40      easy          MRV                                 11.074              60              59               7
+40      easy          MRV + Forward Checking               0.900              59              59               7
+
+41      easy          Backtracking                         2.428             522             521             468
+41      easy          MRV                                 11.038              54              53               0
+41      easy          MRV + Forward Checking               0.730              54              53               0
+
+43      easy          Backtracking                         1.765             374             373             329
+43      easy          MRV                                  6.383              45              44               0
+43      easy          MRV + Forward Checking               0.640              45              44               0
+
+44      easy          Backtracking                         0.941             205             204             151
+44      easy          MRV                                  9.737              54              53               0
+44      easy          MRV + Forward Checking               0.755              54              53               0
+
+47      easy          Backtracking                         4.776             999             998             949
+47      easy          MRV                                  7.950              50              49               0
+47      easy          MRV + Forward Checking               0.728              50              49               0
+
+50      easy          Backtracking                         1.766             368             367             314
+50      easy          MRV                                  9.367              54              53               0
+50      easy          MRV + Forward Checking               0.961              54              53               0
+
+51      medium        Backtracking                         9.078           1,902           1,901           1,849
+51      medium        MRV                                  9.773              53              52               0
+51      medium        MRV + Forward Checking               0.774              53              52               0
+
+52      medium        Backtracking                         9.115           1,598           1,597           1,542
+52      medium        MRV                                 17.849             100              99              44
+52      medium        MRV + Forward Checking               1.351              96              99              44
+
+53      medium        Backtracking                        18.687           3,888           3,887           3,835
+53      medium        MRV                                 30.882             141             140              88
+53      medium        MRV + Forward Checking               1.439             133             140              88
+
+54      medium        Backtracking                         7.919           1,694           1,693           1,640
+54      medium        MRV                                 33.203             134             133              80
+54      medium        MRV + Forward Checking               1.411             125             133              80
+
+59      medium        Backtracking                         0.464             112             111              62
+59      medium        MRV                                 11.260              68              67              18
+59      medium        MRV + Forward Checking               0.812              67              67              18
+
+61      medium        Backtracking                        12.958           2,573           2,572           2,518
+61      medium        MRV                                 29.983             143             142              88
+61      medium        MRV + Forward Checking               2.901             133             142              88
+
+62      medium        Backtracking                        85.521          17,190          17,189          17,134
+62      medium        MRV                                 98.635             434             433             378
+62      medium        MRV + Forward Checking               4.144             383             433             378
+
+63      medium        Backtracking                        22.317           4,172           4,171           4,116
+63      medium        MRV                                 25.681             130             129              74
+63      medium        MRV + Forward Checking               1.783             123             129              74
+
+67      medium        Backtracking                        15.345           3,053           3,052           2,999
+67      medium        MRV                                307.323           1,583           1,582           1,529
+67      medium        MRV + Forward Checking              14.856           1,484           1,582           1,529
+
+68      medium        Backtracking                         0.991             204             203             150
+68      medium        MRV                                  9.871              54              53               0
+68      medium        MRV + Forward Checking               1.012              54              53               0
+
+70      medium        Backtracking                         1.915             449             448             399
+70      medium        MRV                                  8.200              50              49               0
+70      medium        MRV + Forward Checking               0.677              50              49               0
+
+75      medium        Backtracking                         3.478             695             694             641
+75      medium        MRV                                 13.755              63              62               9
+75      medium        MRV + Forward Checking               0.914              61              62               9
+
+77      medium        Backtracking                         6.803           1,293           1,292           1,237
+77      medium        MRV                                 26.426             112             111              56
+77      medium        MRV + Forward Checking               1.917             107             111              56
+
+79      medium        Backtracking                        16.271           3,198           3,197           3,145
+79      medium        MRV                                 23.591             120             119              67
+79      medium        MRV + Forward Checking               1.302             115             119              67
+
+80      medium        Backtracking                        19.319           3,783           3,782           3,728
+80      medium        MRV                                 36.794             127             126              72
+80      medium        MRV + Forward Checking               1.568             118             126              72
+
+82      medium        Backtracking                        12.987           1,800           1,799           1,747
+82      medium        MRV                                 13.301              53              52               0
+82      medium        MRV + Forward Checking               0.785              53              52               0
+
+83      medium        Backtracking                        40.171           7,455           7,454           7,398
+83      medium        MRV                                 42.496             183             182             126
+83      medium        MRV + Forward Checking               2.093             165             182             126
+
+84      medium        Backtracking                         3.755             728             727             673
+84      medium        MRV                                 20.762             104             103              49
+84      medium        MRV + Forward Checking               1.272              99             103              49
+
+88      medium        Backtracking                         6.307           1,366           1,365           1,313
+88      medium        MRV                                  9.197              53              52               0
+88      medium        MRV + Forward Checking               0.813              53              52               0
+
+89      medium        Backtracking                         5.485           1,284           1,283           1,231
+89      medium        MRV                                 10.867              53              52               0
+89      medium        MRV + Forward Checking               0.863              53              52               0
+
+92      medium        Backtracking                        15.607           2,509           2,508           2,453
+92      medium        MRV                                 18.057              83              82              27
+92      medium        MRV + Forward Checking               1.090              80              82              27
+
+94      medium        Backtracking                        31.376           5,596           5,595           5,543
+94      medium        MRV                                 31.888             162             161             109
+94      medium        MRV + Forward Checking               1.732             146             161             109
+
+95      medium        Backtracking                        44.599           7,853           7,852           7,798
+95      medium        MRV                                 50.111             196             195             141
+95      medium        MRV + Forward Checking               2.477             185             195             141
+
+96      medium        Backtracking                         4.962           1,016           1,015             961
+96      medium        MRV                                 17.068              80              79              25
+96      medium        MRV + Forward Checking               1.099              78              79              25
+
+100     medium        Backtracking                         1.329             221             220             167
+100     medium        MRV                                  9.456              54              53               0
+100     medium        MRV + Forward Checking               1.058              54              53               0
+
+101     hard          Backtracking                        15.842           2,833           2,832           2,778
+101     hard          MRV                                 35.295             170             169             115
+101     hard          MRV + Forward Checking               1.955             160             169             115
+
+102     hard          Backtracking                       159.793          30,244          30,243          30,186
+102     hard          MRV                                204.257             988             987             930
+102     hard          MRV + Forward Checking               9.492             907             987             930
+
+103     hard          Backtracking                        52.640           8,963           8,962           8,909
+103     hard          MRV                                 69.832             330             329             276
+103     hard          MRV + Forward Checking               4.179             314             329             276
+
+106     hard          Backtracking                         9.985           1,426           1,425           1,376
+106     hard          MRV                                 12.648              75              74              25
+106     hard          MRV + Forward Checking               1.158              73              74              25
+
+107     hard          Backtracking                        10.283           1,936           1,935           1,884
+107     hard          MRV                                 36.686             196             195             144
+107     hard          MRV + Forward Checking               1.928             181             195             144
+
+109     hard          Backtracking                         9.783           1,853           1,852           1,803
+109     hard          MRV                                 42.152             261             260             211
+109     hard          MRV + Forward Checking               3.185             244             260             211
+
+111     hard          Backtracking                         7.316           1,408           1,407           1,353
+111     hard          MRV                                 12.359              63              62               8
+111     hard          MRV + Forward Checking               2.296              62              62               8
+
+112     hard          Backtracking                        61.457          12,749          12,748          12,692
+112     hard          MRV                                 79.668             287             286             230
+112     hard          MRV + Forward Checking               3.390             267             286             230
+
+114     hard          Backtracking                        74.075          14,597          14,596          14,544
+114     hard          MRV                                 90.971             489             488             436
+114     hard          MRV + Forward Checking               5.583             459             488             436
+
+116     hard          Backtracking                        86.726          16,729          16,728          16,671
+116     hard          MRV                                172.754             663             662             605
+116     hard          MRV + Forward Checking               7.524             591             662             605
+
+117     hard          Backtracking                       144.172          28,136          28,135          28,080
+117     hard          MRV                                191.247             823             822             767
+117     hard          MRV + Forward Checking              10.572             756             822             767
+
+120     hard          Backtracking                        13.288           1,120           1,119           1,066
+120     hard          MRV                                 46.708             233             232             179
+120     hard          MRV + Forward Checking               2.636             223             232             179
+
+121     hard          Backtracking                         8.129           1,665           1,664           1,612
+121     hard          MRV                                 83.586             448             447             395
+121     hard          MRV + Forward Checking               4.874             415             447             395
+
+124     hard          Backtracking                         9.303           1,941           1,940           1,888
+124     hard          MRV                                 19.730             121             120              68
+124     hard          MRV + Forward Checking               1.281             112             120              68
+
+127     hard          Backtracking                         3.547             737             736             683
+127     hard          MRV                                 10.384              54              53               0
+127     hard          MRV + Forward Checking               1.252              54              53               0
+
+128     hard          Backtracking                        11.272           1,866           1,865           1,813
+128     hard          MRV                                 19.337             110             109              57
+128     hard          MRV + Forward Checking               1.338             107             109              57
+
+129     hard          Backtracking                         8.429           1,749           1,748           1,698
+129     hard          MRV                                 34.526             168             167             117
+129     hard          MRV + Forward Checking               3.203             161             167             117
+
+131     hard          Backtracking                         8.335           1,609           1,608           1,559
+131     hard          MRV                                 15.998              85              84              35
+131     hard          MRV + Forward Checking               1.027              82              84              35
+
+134     hard          Backtracking                        21.500           3,806           3,805           3,750
+134     hard          MRV                                184.613             836             835             780
+134     hard          MRV + Forward Checking               8.598             781             835             780
+
+139     hard          Backtracking                         4.857             918             917             866
+139     hard          MRV                                 10.585              52              51               0
+139     hard          MRV + Forward Checking               0.803              52              51               0
+
+141     hard          Backtracking                        22.974           4,533           4,532           4,480
+141     hard          MRV                                 24.047             112             111              59
+141     hard          MRV + Forward Checking               2.211             107             111              59
+
+142     hard          Backtracking                        34.327           6,244           6,243           6,191
+142     hard          MRV                                 53.137             280             279             227
+142     hard          MRV + Forward Checking               2.799             264             279             227
+
+143     hard          Backtracking                         3.622             746             745             697
+143     hard          MRV                                 32.302             141             140              92
+143     hard          MRV + Forward Checking               1.350             136             140              92
+
+147     hard          Backtracking                         8.368           1,649           1,648           1,594
+147     hard          MRV                                 74.908             332             331             277
+147     hard          MRV + Forward Checking               3.871             302             331             277
+
+148     hard          Backtracking                        11.735           2,103           2,102           2,048
+148     hard          MRV                                 32.808             149             148              94
+148     hard          MRV + Forward Checking               1.970             142             148              94
+
+149     hard          Backtracking                        57.466          10,379          10,378          10,325
+149     hard          MRV                                117.528             628             627             574
+149     hard          MRV + Forward Checking               6.424             592             627             574
+
+153     diabolical    Backtracking                         2.622             522             521             472
+153     diabolical    MRV                                  7.326              50              49               0
+153     diabolical    MRV + Forward Checking               1.219              50              49               0
+
+154     diabolical    Backtracking                        37.578           7,042           7,041           6,988
+154     diabolical    MRV                                 42.963             247             246             193
+154     diabolical    MRV + Forward Checking               3.950             227             246             193
+
+156     diabolical    Backtracking                         9.757           1,846           1,845           1,796
+156     diabolical    MRV                                 19.520             135             134              85
+156     diabolical    MRV + Forward Checking               1.415             128             134              85
+
+158     diabolical    Backtracking                        50.182           9,374           9,373           9,318
+158     diabolical    MRV                                 60.065             276             275             220
+158     diabolical    MRV + Forward Checking               3.327             264             275             220
+
+161     diabolical    Backtracking                        12.536           2,296           2,295           2,240
+161     diabolical    MRV                                 70.886             312             311             256
+161     diabolical    MRV + Forward Checking               4.699             278             311             256
+
+163     diabolical    Backtracking                        16.628           3,083           3,082           3,030
+163     diabolical    MRV                                 31.175             166             165             113
+163     diabolical    MRV + Forward Checking               1.768             156             165             113
+
+167     diabolical    Backtracking                        13.130           2,497           2,496           2,444
+167     diabolical    MRV                                 47.522             242             241             189
+167     diabolical    MRV + Forward Checking               2.255             234             241             189
+
+168     diabolical    Backtracking                        18.073           3,409           3,408           3,355
+168     diabolical    MRV                                 18.883             124             123              70
+168     diabolical    MRV + Forward Checking               1.397             118             123              70
+
+173     diabolical    Backtracking                        23.620           4,318           4,317           4,263
+173     diabolical    MRV                                 35.274             183             182             128
+173     diabolical    MRV + Forward Checking               1.725             174             182             128
+
+174     diabolical    Backtracking                       116.634          20,470          20,469          20,414
+174     diabolical    MRV                                119.544             706             705             650
+174     diabolical    MRV + Forward Checking               6.053             629             705             650
+
+175     diabolical    Backtracking                         7.886           1,404           1,403           1,349
+175     diabolical    MRV                                 21.099             114             113              59
+175     diabolical    MRV + Forward Checking               1.248             111             113              59
+
+176     diabolical    Backtracking                        37.484           6,875           6,874           6,822
+176     diabolical    MRV                                 40.190             200             199             147
+176     diabolical    MRV + Forward Checking               2.214             189             199             147
+
+178     diabolical    Backtracking                        15.546           2,169           2,168           2,114
+178     diabolical    MRV                                 16.894              83              82              28
+178     diabolical    MRV + Forward Checking               1.113              82              82              28
+
+182     diabolical    Backtracking                         3.743             798             797             745
+182     diabolical    MRV                                 40.224             177             176             124
+182     diabolical    MRV + Forward Checking               2.334             169             176             124
+
+183     diabolical    Backtracking                         6.668           1,295           1,294           1,240
+183     diabolical    MRV                                 19.580             115             114              60
+183     diabolical    MRV + Forward Checking               1.400             113             114              60
+
+189     diabolical    Backtracking                         3.458             650             649             598
+189     diabolical    MRV                                 31.069             166             165             114
+189     diabolical    MRV + Forward Checking               2.229             159             165             114
+
+191     diabolical    Backtracking                         2.042             391             390             337
+191     diabolical    MRV                                 31.494             174             173             120
+191     diabolical    MRV + Forward Checking               1.742             169             173             120
+
+192     diabolical    Backtracking                       104.192          18,467          18,466          18,409
+192     diabolical    MRV                                204.338             916             915             858
+192     diabolical    MRV + Forward Checking              11.726             839             915             858
+
+193     diabolical    Backtracking                        89.589          16,495          16,494          16,441
+193     diabolical    MRV                                219.261           1,080           1,079           1,026
+193     diabolical    MRV + Forward Checking              13.729           1,017           1,079           1,026
+
+195     diabolical    Backtracking                       134.946          23,421          23,420          23,363
+195     diabolical    MRV                                296.042           1,393           1,392           1,335
+195     diabolical    MRV + Forward Checking              18.126           1,256           1,392           1,335
+
+198     diabolical    Backtracking                        39.693           6,807           6,806           6,752
+198     diabolical    MRV                                 42.291             224             223             169
+198     diabolical    MRV + Forward Checking               2.427             209             223             169
+
+200     diabolical    Backtracking                        61.466          10,676          10,675          10,620
+200     diabolical    MRV                                 75.313             392             391             336
+200     diabolical    MRV + Forward Checking               3.914             376             391             336
+------------------------------------------------------------------------------------------------------------------------
+
+BASELINE FASTER THAN FC
+------------------------------------------------------------------------------------------------------------------------
+Puzzle  Difficulty    Algorithm                        Time (ms)           Calls     Assignments      Backtracks
+------------------------------------------------------------------------------------------------------------------------
+10      easy          Backtracking                         0.289              71              70              25
+10      easy          MRV                                  5.616              48              47               2
+10      easy          MRV + Forward Checking               1.320              47              47               2
+
+12      easy          Backtracking                         0.327              79              78              34
+12      easy          MRV                                  5.765              45              44               0
+12      easy          MRV + Forward Checking               0.645              45              44               0
+
+19      easy          Backtracking                         0.323              77              76              32
+19      easy          MRV                                  6.692              45              44               0
+19      easy          MRV + Forward Checking               0.620              45              44               0
+
+39      easy          Backtracking                         0.265              69              68              23
+39      easy          MRV                                  6.890              46              45               0
+39      easy          MRV + Forward Checking               0.599              46              45               0
+
+42      easy          Backtracking                         0.381              87              86              33
+42      easy          MRV                                 22.275             109             108              55
+42      easy          MRV + Forward Checking               1.109             102             108              55
+
+59      medium        Backtracking                         0.464             112             111              62
+59      medium        MRV                                 11.260              68              67              18
+59      medium        MRV + Forward Checking               0.812              67              67              18
+
+68      medium        Backtracking                         0.991             204             203             150
+68      medium        MRV                                  9.871              54              53               0
+68      medium        MRV + Forward Checking               1.012              54              53               0
+------------------------------------------------------------------------------------------------------------------------
+
+BASELINE USES FEWER CALLS THAN MRV
+------------------------------------------------------------------------------------------------------------------------
+Puzzle  Difficulty    Algorithm                        Time (ms)           Calls     Assignments      Backtracks
+------------------------------------------------------------------------------------------------------------------------
+42      easy          Backtracking                         0.381              87              86              33
+42      easy          MRV                                 22.275             109             108              55
+42      easy          MRV + Forward Checking               1.109             102             108              55
+------------------------------------------------------------------------------------------------------------------------
+
+BASELINE USES FEWER CALLS THAN FC
+------------------------------------------------------------------------------------------------------------------------
+Puzzle  Difficulty    Algorithm                        Time (ms)           Calls     Assignments      Backtracks
+------------------------------------------------------------------------------------------------------------------------
+42      easy          Backtracking                         0.381              87              86              33
+42      easy          MRV                                 22.275             109             108              55
+42      easy          MRV + Forward Checking               1.109             102             108              55
+------------------------------------------------------------------------------------------------------------------------
+
+LARGEST FC RECURSIVE CALL REDUCTION
+------------------------------------------------------------------------------------------------------------------------
+Puzzle  Difficulty    Algorithm                        Time (ms)           Calls     Assignments      Backtracks
+------------------------------------------------------------------------------------------------------------------------
+185     diabolical    Backtracking                     2,386.334         421,166         421,165         421,107
+185     diabolical    MRV                              1,209.130           6,879           6,878           6,820
+185     diabolical    MRV + Forward Checking              62.239           6,273           6,878           6,820
+------------------------------------------------------------------------------------------------------------------------
+
+HIGHEST BASELINE RECURSIVE CALL COUNT
+------------------------------------------------------------------------------------------------------------------------
+Puzzle  Difficulty    Algorithm                        Time (ms)           Calls     Assignments      Backtracks
+------------------------------------------------------------------------------------------------------------------------
+190     diabolical    Backtracking                     8,969.289       1,632,323       1,632,322       1,632,266
+190     diabolical    MRV                                 25.110             123             122              66
+190     diabolical    MRV + Forward Checking               1.488             114             122              66
+------------------------------------------------------------------------------------------------------------------------
+
+NOTE:
+A puzzle may appear under multiple categories.
+All listed puzzles were solved by all three algorithms.
+Execution times are based on single recorded runs.

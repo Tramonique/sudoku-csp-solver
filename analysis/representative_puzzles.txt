@@ -1,0 +1,61 @@
+
+REPRESENTATIVE PUZZLE RESULTS
+==============================================================================================================
+Selection is based on baseline recursive calls.
+The same 12 puzzles are used for every algorithm.
+Median means the puzzle closest to the median.
+Execution times are measured in milliseconds.
+
+BACKTRACKING
+--------------------------------------------------------------------------------------------------------------
+Puzzle  Difficulty    Selection     Solved     Time (ms)           Calls     Assignments      Backtracks
+--------------------------------------------------------------------------------------------------------------
+39      easy          Minimum          Yes         0.265              69              68              23
+18      easy          Median           Yes         9.432           1,703           1,702           1,652
+5       easy          Maximum          Yes       743.945         148,881         148,880         148,824
+59      medium        Minimum          Yes         0.464             112             111              62
+63      medium        Median           Yes        22.317           4,172           4,171           4,116
+78      medium        Maximum          Yes       661.759         121,706         121,705         121,650
+127     hard          Minimum          Yes         3.547             737             736             683
+142     hard          Median           Yes        34.327           6,244           6,243           6,191
+118     hard          Maximum          Yes       491.234         100,469         100,468         100,414
+191     diabolical    Minimum          Yes         2.042             391             390             337
+181     diabolical    Median           Yes        51.138           8,535           8,534           8,481
+190     diabolical    Maximum          Yes     8,969.289       1,632,323       1,632,322       1,632,266
+--------------------------------------------------------------------------------------------------------------
+
+MRV
+--------------------------------------------------------------------------------------------------------------
+Puzzle  Difficulty    Selection     Solved     Time (ms)           Calls     Assignments      Backtracks
+--------------------------------------------------------------------------------------------------------------
+39      easy          Minimum          Yes         6.890              46              45               0
+18      easy          Median           Yes         8.814              51              50               0
+5       easy          Maximum          Yes        98.203             451             450             394
+59      medium        Minimum          Yes        11.260              68              67              18
+63      medium        Median           Yes        25.681             130             129              74
+78      medium        Maximum          Yes        23.862             145             144              89
+127     hard          Minimum          Yes        10.384              54              53               0
+142     hard          Median           Yes        53.137             280             279             227
+118     hard          Maximum          Yes        17.096              86              85              31
+191     diabolical    Minimum          Yes        31.494             174             173             120
+181     diabolical    Median           Yes        51.002             219             218             165
+190     diabolical    Maximum          Yes        25.110             123             122              66
+--------------------------------------------------------------------------------------------------------------
+
+MRV + FORWARD CHECKING
+--------------------------------------------------------------------------------------------------------------
+Puzzle  Difficulty    Selection     Solved     Time (ms)           Calls     Assignments      Backtracks
+--------------------------------------------------------------------------------------------------------------
+39      easy          Minimum          Yes         0.599              46              45               0
+18      easy          Median           Yes         0.773              51              50               0
+5       easy          Maximum          Yes         4.442             408             450             394
+59      medium        Minimum          Yes         0.812              67              67              18
+63      medium        Median           Yes         1.783             123             129              74
+78      medium        Maximum          Yes         1.611             139             144              89
+127     hard          Minimum          Yes         1.252              54              53               0
+142     hard          Median           Yes         2.799             264             279             227
+118     hard          Maximum          Yes         1.567              83              85              31
+191     diabolical    Minimum          Yes         1.742             169             173             120
+181     diabolical    Median           Yes         2.434             202             218             165
+190     diabolical    Maximum          Yes         1.488             114             122              66
+--------------------------------------------------------------------------------------------------------------

@@ -1,0 +1,37 @@
+puzzle_number,id,difficulty,selection,algorithm,rating,solved,execution_time_ms,recursive_calls,assignments,backtracks
+39,00176f7c06c6,easy,Minimum,Backtracking,1.2,True,0.2645999993546866,69,68,23
+39,00176f7c06c6,easy,Minimum,MRV,1.2,True,6.889999996928964,46,45,0
+39,00176f7c06c6,easy,Minimum,MRV + Forward Checking,1.2,True,0.5993999948259443,46,45,0
+18,0008ca1dbbad,easy,Median,Backtracking,1.2,True,9.431999998923857,1703,1702,1652
+18,0008ca1dbbad,easy,Median,MRV,1.2,True,8.813699998427182,51,50,0
+18,0008ca1dbbad,easy,Median,MRV + Forward Checking,1.2,True,0.7731000005151145,51,50,0
+5,00031006ebf1,easy,Maximum,Backtracking,1.2,True,743.9449000012246,148881,148880,148824
+5,00031006ebf1,easy,Maximum,MRV,1.2,True,98.20349999790778,451,450,394
+5,00031006ebf1,easy,Maximum,MRV + Forward Checking,1.2,True,4.4421999991755,408,450,394
+59,00024d60bdaf,medium,Minimum,Backtracking,2.0,True,0.4641999985324219,112,111,62
+59,00024d60bdaf,medium,Minimum,MRV,2.0,True,11.259599996265024,68,67,18
+59,00024d60bdaf,medium,Minimum,MRV + Forward Checking,2.0,True,0.8120999991660938,67,67,18
+63,0003283ba4ad,medium,Median,Backtracking,1.7,True,22.316700000374112,4172,4171,4116
+63,0003283ba4ad,medium,Median,MRV,1.7,True,25.680999999167398,130,129,74
+63,0003283ba4ad,medium,Median,MRV + Forward Checking,1.7,True,1.7827000046963803,123,129,74
+78,00059c19462c,medium,Maximum,Backtracking,1.5,True,661.7587999935495,121706,121705,121650
+78,00059c19462c,medium,Maximum,MRV,1.5,True,23.861599998781458,145,144,89
+78,00059c19462c,medium,Maximum,MRV + Forward Checking,1.5,True,1.6105000031529926,139,144,89
+127,000530e59ae0,hard,Minimum,Backtracking,3.6,True,3.547499996784609,737,736,683
+127,000530e59ae0,hard,Minimum,MRV,3.6,True,10.384000001067761,54,53,0
+127,000530e59ae0,hard,Minimum,MRV + Forward Checking,3.6,True,1.2515999987954274,54,53,0
+142,0009232d1de7,hard,Median,Backtracking,4.3,True,34.32679999968968,6244,6243,6191
+142,0009232d1de7,hard,Median,MRV,4.3,True,53.137400005653035,280,279,227
+142,0009232d1de7,hard,Median,MRV + Forward Checking,4.3,True,2.79949999821838,264,279,227
+118,0002fd0d447f,hard,Maximum,Backtracking,4.5,True,491.2341000017477,100469,100468,100414
+118,0002fd0d447f,hard,Maximum,MRV,4.5,True,17.09590000245953,86,85,31
+118,0002fd0d447f,hard,Maximum,MRV + Forward Checking,4.5,True,1.5672000008635223,83,85,31
+191,0014decd38eb,diabolical,Minimum,Backtracking,6.4,True,2.04239999584388,391,390,337
+191,0014decd38eb,diabolical,Minimum,MRV,6.4,True,31.49400000256719,174,173,120
+191,0014decd38eb,diabolical,Minimum,MRV + Forward Checking,6.4,True,1.7421000011381693,169,173,120
+181,00118730449a,diabolical,Median,Backtracking,7.4,True,51.13840000558412,8535,8534,8481
+181,00118730449a,diabolical,Median,MRV,7.4,True,51.00189999939175,219,218,165
+181,00118730449a,diabolical,Median,MRV + Forward Checking,7.4,True,2.434200003335718,202,218,165
+190,001406db5ced,diabolical,Maximum,Backtracking,6.6,True,8969.289000000572,1632323,1632322,1632266
+190,001406db5ced,diabolical,Maximum,MRV,6.6,True,25.109600006544497,123,122,66
+190,001406db5ced,diabolical,Maximum,MRV + Forward Checking,6.6,True,1.4884999982314184,114,122,66
