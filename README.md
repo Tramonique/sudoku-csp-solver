@@ -23,7 +23,7 @@ This project is being developed as part of COMP3220: Principles of Artificial In
 |---|---|
 | Tramonique Wellington | Constraint validation, baseline backtracking, dataset integration and benchmarking framework |
 | Shaun Webb | MRV heuristic, forward checking, optimised solver implementation, automated testing and comparative benchmark integration |
-| David McLish | To be updated |
+| David McLish | Performance testing, statistical analysis, comparative evaluation, analysis report generation, performance graphs, automated analysis testing and system integration verification |
 | Nakeeba Bowes | Graphical user interface and algorithm visualisation |
 
 ## Sudoku Problem Representation
@@ -51,8 +51,13 @@ The board is represented using a two dimensional Python list, where zero represe
 | `gui.py` | Graphical user interface and algorithm visualisation |
 | `visualiser.py` | Search tracing, pacing and step control for the visualisation |
 | `test_visualiser.py` | Automated visualiser tests |
+| `analyse_results.py` | Statistical analysis, algorithm comparisons and analysis report generation |
+| `generate_graphs.py` | Graphical representation of experimental results |
+| `test_analysis.py` | Automated tests for statistical analysis and result processing |
 | `data/puzzle_bank/` | External Sudoku dataset managed as a Git submodule |
 | `results/` | Experimental benchmark results |
+| `analysis/` | Generated CSV and readable text analysis reports |
+| `analysis/graphs/` | Generated performance graphs |
 | `.gitmodules` | Git submodule configuration |
 | `README.md` | Project documentation |
 
@@ -60,10 +65,13 @@ The board is represented using a two dimensional Python list, where zero represe
 
 - Python 3
 - Git
+- Matplotlib (required only for generating performance graphs)
 
 The baseline implementation uses Python standard libraries and does not require additional packages.
 
 The graphical user interface uses Tkinter, which is included with the standard Python installers for Windows and macOS. On some Linux distributions it must be installed separately (for example, `sudo apt install python3-tk`).
+
+The statistical analysis component uses Python standard libraries. Matplotlib is only required when generating the graphical representations of the experimental results.
 
 ## Installation and Setup
 
@@ -78,6 +86,12 @@ If the repository has already been cloned, initialize the submodule using:
 
 ```bash
 git submodule update --init --recursive
+```
+
+To enable performance graph generation, install Matplotlib:
+
+```bash
+python -m pip install matplotlib
 ```
 
 ## Dataset
@@ -207,6 +221,8 @@ To be visualised, a solver must assign values directly to the supplied board and
 | Backtracks | Number of assignments reversed following unsuccessful search paths |
 | Success Rate | Percentage of puzzles successfully solved and validated |
 
+Execution times are recorded in seconds by the benchmarking framework and converted to milliseconds in the analysis reports and performance graphs. Recursive calls, assignments and backtracks are not scaled.
+
 ## Running the Project
 
 ### Run the baseline solver
@@ -224,8 +240,16 @@ python gui.py
 ### Run automated tests
 
 ```bash
-python -m unittest test_solver.py test_visualiser.py
+python -m unittest discover -v
 ```
+
+The automated test suite consists of:
+
+- 8 solver correctness tests.
+- 15 visualiser tests.
+- 16 statistical analysis and result processing tests.
+
+All 39 automated tests passed during final integration testing.
 
 ### Verify the experimental dataset
 
@@ -248,6 +272,30 @@ Benchmark results are displayed in the terminal and exported to:
 Each algorithm is evaluated using the same 200 experimental
 puzzles, resulting in 600 solver executions.
 
+### Run the statistical analysis
+
+```bash
+python analyse_results.py
+```
+
+The analysis component processes the existing benchmark CSV files and generates statistical summaries, direct algorithm comparisons, representative puzzle results and interesting experimental cases.
+
+The generated files are saved in the `analysis/` directory.
+
+The benchmark does not need to be executed again if the existing result files are available.
+
+### Generate performance graphs
+
+```bash
+python generate_graphs.py
+```
+
+The graph generation component uses the existing benchmark results and statistical analysis functions to generate five PNG images.
+
+The generated graphs are saved in the `analysis/graphs/` directory.
+
+Matplotlib must be installed before executing this component.
+
 ## Experimental Methodology
 
 To ensure consistent algorithm comparisons:
@@ -258,7 +306,7 @@ To ensure consistent algorithm comparisons:
 - Final execution time comparisons should be conducted on the same computer under similar conditions.
 - Solutions must satisfy all Sudoku constraints and preserve the original puzzle values.
 
-Repeated execution time measurements are recommended for the final comparison.
+The recorded experimental results are based on one execution of each algorithm per puzzle. Repeated execution time measurements are recommended for further evaluation.
 
 ### Solver Interface
 
@@ -280,9 +328,7 @@ stats = {
 }
 ```
 
-## Preliminary Results
-
-## Preliminary Results
+## Experimental Results
 
 All three algorithms successfully solved and validated all
 200 experimental Sudoku puzzles.
@@ -296,13 +342,157 @@ All three algorithms successfully solved and validated all
 | **Overall** | **200/200** | **200/200** | **200/200** |
 | **Success Rate** | **100%** | **100%** | **100%** |
 
-Preliminary benchmarking indicates that MRV reduces the
-computational effort required to solve Sudoku puzzles, while
-combining MRV with forward checking further improves overall
-execution efficiency.
+### Overall Performance
 
-Detailed comparative results will be presented in the final
-experimental evaluation.
+The following table presents the mean performance metrics across all 200 experimental puzzles for each algorithm.
+
+| Metric | Backtracking | MRV | MRV + Forward Checking |
+|---|---:|---:|---:|
+| Execution Time (ms) | 147.329 | 44.212 | 2.689 |
+| Recursive Calls | 27,051.31 | 221.85 | 206.96 |
+| Assignments | 27,050.31 | 220.85 | 220.85 |
+| Backtracks | 26,997.36 | 167.90 | 167.90 |
+
+### Comparative Performance
+
+| Comparison | Target Faster | Equal | Target Slower | Aggregate Speedup |
+|---|---:|---:|---:|---:|
+| Backtracking to MRV | 98 | 0 | 102 | 3.33x |
+| Backtracking to MRV + Forward Checking | 193 | 0 | 7 | 54.78x |
+| MRV to MRV + Forward Checking | 200 | 0 | 0 | 16.44x |
+
+The experimental results indicate that MRV substantially reduces the search effort required to solve Sudoku puzzles, while combining MRV with forward checking further improves overall execution efficiency.
+
+MRV reduced the total number of recursive calls by approximately 99.18% compared with baseline backtracking. However, MRV was slower than backtracking on 102 individual puzzles, demonstrating that a reduction in recursive calls does not necessarily guarantee a reduction in execution time.
+
+MRV with forward checking was faster than MRV on all 200 experimental puzzles and faster than baseline backtracking on 193 puzzles.
+
+MRV and MRV with forward checking produced identical assignment and backtrack counts for all experimental puzzles. However, forward checking avoided a total of 2,980 recursive calls, representing a 6.72% reduction compared with MRV.
+
+The results suggest that both variable selection and domain maintenance contribute to the overall effectiveness of the implemented search algorithms.
+
+## Performance Analysis
+
+The analysis component processes the 600 recorded solver executions without modifying the original benchmark results or solver implementations.
+
+### Analysis Approach
+
+The analysis component:
+
+1. Loads the benchmark results for all three algorithms.
+2. Validates puzzle IDs, difficulty classifications and ratings across the result files.
+3. Assigns numerical puzzle identifiers while retaining the original dataset IDs.
+4. Calculates overall and difficulty-specific performance statistics.
+5. Compares algorithm performance on identical puzzles.
+6. Identifies representative puzzles and interesting experimental cases.
+7. Exports the results to CSV and readable text files.
+
+### Puzzle Numbering
+
+Numerical puzzle identifiers are assigned according to the baseline benchmark record order to simplify the comparison and presentation of results.
+
+| Difficulty | Puzzle Numbers |
+|---|---|
+| Easy | 1–50 |
+| Medium | 51–100 |
+| Hard | 101–150 |
+| Diabolical | 151–200 |
+
+Each puzzle retains the same numerical identifier across all three algorithms for the recorded experimental dataset.
+
+The original dataset IDs are preserved to support identification and reproducibility.
+
+### Generated Analysis Reports
+
+Each analysis report is available in CSV format for spreadsheet applications and TXT format for direct viewing in a text editor or the repository.
+
+| Report | Description |
+|---|---|
+| `overall_summary.csv` / `.txt` | Overall mean, median, minimum, maximum and success rate statistics for each algorithm |
+| `difficulty_summary.csv` / `.txt` | Performance statistics separated by puzzle difficulty |
+| `algorithm_comparison.csv` / `.txt` | Direct comparisons between algorithms on identical puzzles |
+| `representative_puzzles.csv` / `.txt` | Results for 12 selected puzzles across all three algorithms |
+| `interesting_cases.csv` / `.txt` | Experimental cases demonstrating notable algorithm behaviour and exceptions |
+
+All analysis reports are stored in the `analysis/` directory.
+
+### Interpreting Algorithm Comparisons
+
+The direct algorithm comparisons use a reference algorithm and a target algorithm.
+
+Performance savings are calculated by subtracting the target algorithm's recorded value from the reference algorithm's recorded value.
+
+- Positive savings indicate that the target algorithm required less computational effort or execution time.
+- Zero savings indicate that both algorithms recorded the same value.
+- Negative savings indicate that the target algorithm required more computational effort or execution time.
+
+Execution time speedup is calculated by dividing the reference execution time by the target execution time.
+
+- A speedup greater than 1 indicates that the target algorithm was faster.
+- A speedup equal to 1 indicates equal execution times.
+- A speedup below 1 indicates that the target algorithm was slower.
+
+Aggregate speedup and percentage reductions are calculated using the total values for comparable puzzles rather than averaging individual puzzle speedups or percentage reductions.
+
+Puzzles that were not successfully solved by both algorithms are excluded from the comparative performance summaries.
+
+### Representative Puzzle Selection
+
+Three puzzles are selected from each difficulty category according to the number of recursive calls made by baseline backtracking:
+
+- The puzzle requiring the fewest recursive calls.
+- The puzzle closest to the median recursive call count.
+- The puzzle requiring the greatest number of recursive calls.
+
+The same 12 selected puzzles are used for all three algorithms, producing 36 representative result records.
+
+These puzzles illustrate the range of baseline search effort within each difficulty category. Overall conclusions are based on the complete experimental sample of 200 puzzles.
+
+### Interesting Experimental Cases
+
+The analysis component identifies experimental cases in which:
+
+- Baseline backtracking requires fewer recursive calls than MRV.
+- Baseline backtracking requires fewer recursive calls than MRV with forward checking.
+- Baseline backtracking executes faster than MRV with forward checking.
+- MRV requires fewer recursive calls but executes slower than baseline backtracking.
+- MRV with forward checking executes faster despite having the same recursive call count as MRV.
+
+The analysis also identifies the puzzle with the largest recursive call reduction from MRV to MRV with forward checking and the puzzle requiring the greatest number of baseline recursive calls.
+
+These cases support the investigation of individual algorithm behaviour and exceptions to the general experimental trends.
+
+### Performance Graphs
+
+The graph generation component produces the following graphical representations of the experimental results.
+
+| File | Description |
+|---|---|
+| `01_execution_time_by_difficulty.png` | Mean execution time for each algorithm across the four difficulty categories |
+| `02_recursive_calls_by_difficulty.png` | Mean recursive calls for each algorithm across the four difficulty categories using a logarithmic scale |
+| `03_mrv_vs_forward_checking.png` | Comparison of recursive calls, assignments and backtracks between MRV and MRV with forward checking |
+| `04_forward_checking_call_reduction.png` | Mean recursive calls avoided by forward checking across the difficulty categories |
+| `05_execution_time_comparisons.png` | Number of puzzles on which each target algorithm was faster, equal or slower than its reference algorithm |
+
+The graphs are generated directly from the experimental results rather than using manually entered statistical values.
+
+### Analysis Testing and Integration
+
+The analysis component is tested independently using `test_analysis.py`.
+
+The automated analysis tests verify:
+
+- Statistical calculations and execution time conversion.
+- Puzzle ID validation and consistent numerical puzzle numbering.
+- Difficulty classification and grouping.
+- Algorithm performance differences and percentage reductions.
+- Handling of zero reference values and unsuccessful solutions.
+- Representative puzzle selection.
+- CSV result export.
+
+The analysis and graph generation components operate independently of the graphical user interface and do not require changes to the solver implementations.
+
+Final integration testing confirmed that all 39 automated tests passed, the graphical user interface remained functional and all 15 analysis reports and graph files were successfully generated.
 
 ## Limitations
 
@@ -310,6 +500,7 @@ experimental evaluation.
 - The experimental sample may not represent the entire dataset.
 - Execution time may vary depending on hardware and system conditions.
 - Execution times shown in the graphical user interface include visualisation and threading overhead, so reported comparisons should use `benchmark.py`.
+- Execution time measurements are based on a single execution per algorithm for each puzzle. Repeated measurements could improve the reliability of timing comparisons.
 
 ## AI Assistance Disclosure
 Ai was used to assist in structuring, debugging and developing the documentation and code.
