@@ -503,8 +503,15 @@ Final integration testing confirmed that all 39 automated tests passed, the grap
 - Execution time measurements are based on a single execution per algorithm for each puzzle. Repeated measurements could improve the reliability of timing comparisons.
 
 ## AI Assistance Disclosure
-Ai was used to assist in structuring, debugging and developing the documentation and code.
+AI wrote all python code
 
+Tramonique Wellington used OpenAI ChatGPT to assist with project planning, code development, testing, debugging and documentation. ChatGPT provided implementation guidance, generated Python code for portions of the constraint validation, baseline backtracking, dataset integration and benchmarking components, and explained the underlying logic. The code was implemented incrementally, executed and tested locally, with adjustments made based on the observed results. ChatGPT also assisted with repository documentation.
+
+ChatGPT was used by David McLish to assist in developing, debugging and testing analyse_results.py, generate_graphs.py and test_analysis.py. It also assisted with interpreting experimental results and documenting the analysis component in README.md. The generated code was reviewed and tested to verify its functionality and correctness.
+
+Claude was used by Nakeeba Bowes to fix errors in the GUI and suggest and implement extra features than could be added.
+
+Shaun Webb used chatgpt to assist with code debugging, documentation and aiding in the implementation of mrv and forward checking techniques.
 ## References
 
 - [Sudoku Exchange Puzzle Bank](https://github.com/grantm/sudoku-exchange-puzzle-bank)
